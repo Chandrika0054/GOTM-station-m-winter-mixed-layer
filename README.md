@@ -27,6 +27,8 @@ Winter mixing in the Nordic Seas links air-sea heat loss to the formation of den
 
 ## Plan and progress
 
+Study design and background preparation from August 2026; modelling and analysis from November 2026
+
 1. Set up this repository (done, 20 November 2026)
 2. Build GOTM v6.0.8 with CVMix (done, 20 November 2026)
 3. Run the GOTM test cases and compare the four closures at Ocean Weather Station Papa (done, 20 November 2026)
