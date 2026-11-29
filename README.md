@@ -2,7 +2,7 @@
 
 An independent single-column modelling study of winter mixed-layer deepening at Ocean Weather Station M in the Norwegian Sea, using the General Ocean Turbulence Model (GOTM). The study compares four turbulence closures against observations, with verification, validation and error estimation.
 
-**Status:** in progress. Steps 1 to 3 were completed on 20 November 2026, and Steps 4 and 5 on 26 November 2026. Results are added below as each stage is completed.
+**Status:** in progress. Steps 1 to 3 were completed on 20 November 2026, Steps 4 and 5 on 26 November 2026, and Step 6 on 29 November 2026. Results are added below as each stage is completed.
 
 ## Scientific question
 
@@ -21,7 +21,8 @@ Winter mixing in the Nordic Seas links air-sea heat loss to the formation of den
 | Turbulence closures | k-ε, k-ω, Mellor-Yamada 2.5, KPP |
 | Surface forcing | ERA5 hourly heat and momentum fluxes, prescribed (freshwater flux not yet included) |
 | Observations | OceanSITES Station M temperature and salinity profiles (1948 to 2009) |
-| Period | One baseline winter, September to May, chosen from the observations |
+| Period | One baseline winter, 12 September 2002 to 31 May 2003, chosen from the observations |
+| Model set-up | 1,000 m water column, 250 layers of 4 m, 1 h time step; initial temperature and salinity from the observed profile of 12 September 2002; salinity relaxation switched off |
 | Mixed-layer depth criterion | Density increase of 0.03 kg m⁻³ from the 10 m value |
 | Density | TEOS-10 (`gsw` package), applied identically to model output and observations |
 
@@ -34,7 +35,7 @@ Study design and background preparation from August 2026; modelling and analysis
 3. Run the GOTM test cases and compare the four closures at Ocean Weather Station Papa (done, 20 November 2026)
 4. Download the Station M observations (done, 26 November 2026)
 5. Calculate the observed winter mixed-layer depth and choose the baseline winter (done, 26 November 2026)
-6. Run GOTM at Station M with ERA5 forcing (Figure 1: model against observations)
+6. Run GOTM at Station M with ERA5 forcing (Figure 1: model against observations) (done, 29 November 2026)
 7. Grid convergence test (Figure 2)
 8. Verify the KPP and k-ω configurations
 9. Run the experiments: four closures, three vertical resolutions and three forcing strengths, with an analysis of variance to attribute the spread
@@ -55,43 +56,71 @@ Study design and background preparation from August 2026; modelling and analysis
 - **Method:** TEOS-10 potential density (gsw); the mixed-layer depth is where density first exceeds its 10 m value by 0.03 kg m⁻³, interpolated between sampling levels.
 - **Baseline winter:** September 2002 to May 2003, chosen for its vertical resolution (10 sampling levels in the top 500 m) and regular sampling (no gap longer than 21 days).
 - **Result:** the typical mixed layer deepens from about 20 m in September to about 240 to 270 m in mid-February, then restratifies to 10 to 20 m by late May. The deepest single profile reached 345 m on 14 February 2003.
-- **Next:** ERA5 surface forcing for the baseline winter is being downloaded for the first Station M model run.
+- This winter is the baseline for all model runs from Step 6 onwards.
 
 ![Observed mixed-layer depth at Station M](observed_mld_winters.png)
 
-## Planned repository structure
+### Step 6: first Station M run with the k-ε closure
+- **Set-up:** k-ε closure (dissipation equation for the length scale, Cheng stability functions), run from 12 September 2002 12:00 to 31 May 2003 12:00. ERA5 hourly non-solar heat flux, net shortwave radiation and wind stress are prescribed directly; the surface albedo is set to zero because ERA5 shortwave is already net. The initial profile is the observed profile of 12 September 2002, with temperature converted to potential temperature.
+- **Method:** the model mixed-layer depth is calculated daily with the same TEOS-10 criterion as the observations. It is compared with the 15-day centred running median of the observed mixed-layer depth, at the times of the observed profiles (model interpolated in time).
+- **Result (model minus observations):**
+
+| Period | Profiles | Bias | RMSE |
+|---|---|---|---|
+| Whole run | 143 | +67 m | 116 m |
+| 12 September to 28 February | 93 | +11 m | 42 m |
+| 1 March to 31 May | 50 | +170 m | 188 m |
+
+- **Autumn and winter:** the deepening from about 20 m in September to more than 250 m in February is reproduced well.
+- **Spring:** the model mixed layer stays deep for about four weeks too long. It reaches its deepest value, 285 m, on 14 April 2003, while the observed mixed layer is already restratifying.
+- **Interpretation:** the ERA5 surface heat flux still cools the ocean in March (net −90 W m⁻²) and April (−33 W m⁻²), and turns to warming only in May (+60 W m⁻²). Under continued surface cooling a single-column model cannot restratify. The earlier observed restratification therefore points to processes the model does not contain, such as lateral advection of lighter water, eddy-driven restratification and possibly freshwater input.
+
+![Model and observed mixed-layer depth at Station M, winter 2002 to 2003](figure1_station_m_keps.png)
+
+## Repository structure
 
 ```
-README.md            this file
-SETUP.md             build instructions and configuration notes
+README.md                    this file
+SETUP.md                     build instructions and configuration notes (planned)
+my_papa_closures.png         Step 3 figure
+observed_mld_winters.png     Step 5 figure
+figure1_station_m_keps.png   Step 6 figure (Figure 1)
+config/
+  gotm.yaml                  GOTM configuration for the Station M k-ε run
 scripts/
-  run_closures.py        runs a GOTM case with each of the four closures
-  mld.py                 mixed-layer depth, same criterion for model and observations
-  plot_closures.py       plots mixed-layer depth for each closure
-  era5_download.py       downloads ERA5 hourly fluxes at 66°N, 2°E for one winter
-  era5_to_gotm.py        converts ERA5 output into GOTM flux files
-  inspect_station_m.py   summarises the Station M files (records, profiles, depths, quality flags)
-  winter_coverage.py     counts usable profiles in each winter to choose the baseline winter
-  observed_mld.py        observed mixed-layer depth and the winter comparison figure
-config/              GOTM configuration for Station M
-figures/             figures produced by the study
-data/raw/            observations and forcing (not tracked; see SETUP.md)
+  inspect_station_m.py       summarises the Station M files (records, profiles, depths, quality flags)
+  winter_coverage.py         counts usable profiles in each winter to choose the baseline winter
+  observed_mld.py            observed mixed-layer depth and the winter comparison figure
+  era5_download.py           downloads ERA5 hourly fluxes at 66°N, 2°E, one month at a time
+  unpack_era5.py             unpacks the ERA5 zip archives and merges each month into one file
+  era5_to_gotm.py            converts ERA5 output into GOTM forcing files
+  make_initial_profiles.py   writes the initial temperature and salinity profiles from one observed profile
+  set_station_m_config.py    creates the Station M configuration from the GOTM Papa test case
+  model_mld.py               daily model mixed-layer depth, same criterion as the observations
+  figure_1.py                bias and RMSE, monthly heat fluxes and Figure 1
+  run_closures.py            runs a GOTM case with each of the four closures (planned)
+  plot_closures.py           plots mixed-layer depth for each closure (planned)
+data/raw/                    observations and forcing (not tracked; see SETUP.md)
 ```
 
 ## How to reproduce
 
-1. Build GOTM and install the Python packages as described in `SETUP.md`.
-2. Download the Station M observations into `data/raw/`.
-3. Download and convert the ERA5 forcing with the two `era5_` scripts.
-4. Run the closures with `scripts/run_closures.py` and plot them with `scripts/plot_closures.py`.
-5. Calculate the observed mixed-layer depth and plot the winters with `scripts/observed_mld.py`.
+1. Build GOTM and install the Python packages as described in `SETUP.md` (in preparation).
+2. Download the Station M observations into `data/raw/`, then calculate the observed mixed-layer depth with `scripts/observed_mld.py`.
+3. Download the ERA5 forcing with `scripts/era5_download.py`. This needs a Copernicus Climate Data Store account and a personal `~/.cdsapirc` file, which must never be committed to a repository.
+4. Unpack the ERA5 archives with `scripts/unpack_era5.py` and convert them into GOTM forcing files with `scripts/era5_to_gotm.py`.
+5. Write the initial profiles with `scripts/make_initial_profiles.py` and create the configuration with `scripts/set_station_m_config.py`.
+6. Run `gotm` in the model folder.
+7. Calculate the model mixed-layer depth with `scripts/model_mld.py` and produce Figure 1 with `scripts/figure_1.py`.
 
 Raw data files are not stored in this repository. They are downloaded from their original providers.
 
 ## Known limitations
 
-- A single-column model has no lateral advection, so heat and salt carried by currents are missing.
+- A single-column model has no lateral advection, so heat and salt carried by currents are missing. In Step 6 this shows most clearly in spring, when the model restratifies about four weeks later than observed.
 - The surface forcing comes from a reanalysis and carries its own uncertainty.
+- The freshwater flux (precipitation minus evaporation) is not yet included.
+- GOTM uses the UNESCO equation of state internally; TEOS-10 is used only to calculate the mixed-layer depth.
 - Results at one site and for one winter may not hold elsewhere.
 
 ## Use of AI assistance
