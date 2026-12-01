@@ -102,6 +102,14 @@ Study design and background preparation from August 2026; modelling and analysis
 
 ![Model and observed mixed-layer depth at Station M, winter 2002 to 2003](figure1_station_m_keps.png)
 
+## Known limitations
+
+- A single-column model has no lateral advection, so heat and salt carried by currents are missing. In Step 6 this shows most clearly in spring, when the model restratifies about four weeks later than observed.
+- The surface forcing comes from a reanalysis and carries its own uncertainty.
+- The freshwater flux (precipitation minus evaporation) is not yet included.
+- GOTM uses the UNESCO equation of state internally; TEOS-10 is used only to calculate the mixed-layer depth.
+- Results at one site and for one winter may not hold elsewhere.
+
 ## Repository structure
 
 ```
@@ -139,14 +147,6 @@ data/raw/                    observations and forcing (not tracked; see SETUP.md
 7. Calculate the model mixed-layer depth with `scripts/model_mld.py` and produce Figure 1 with `scripts/figure_1.py`.
 
 Raw data files are not stored in this repository. They are downloaded from their original providers.
-
-## Known limitations
-
-- A single-column model has no lateral advection, so heat and salt carried by currents are missing. In Step 6 this shows most clearly in spring, when the model restratifies about four weeks later than observed.
-- The surface forcing comes from a reanalysis and carries its own uncertainty.
-- The freshwater flux (precipitation minus evaporation) is not yet included.
-- GOTM uses the UNESCO equation of state internally; TEOS-10 is used only to calculate the mixed-layer depth.
-- Results at one site and for one winter may not hold elsewhere.
 
 ## Use of AI assistance
 
