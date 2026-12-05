@@ -2,7 +2,7 @@
 
 An independent single-column modelling study of winter mixed-layer deepening at Ocean Weather Station M in the Norwegian Sea, using the General Ocean Turbulence Model (GOTM). The study compares four turbulence closures against observations, with verification, validation and error estimation. It applies established single-column modelling methods to a new combination of site, closures and experimental factors.
 
-**Status:** in progress. Steps 1 to 3 were completed on 20 November 2026, Steps 4 and 5 on 26 November 2026, and Step 6 on 29 November 2026. Step 7 (grid convergence) is in progress. Results are added below as each stage is completed.
+**Status:** in progress. Steps 1 to 3 were completed on 20 November 2026, Steps 4 and 5 on 26 November 2026, Step 6 on 29 November 2026, and Step 7 on 5 December 2026. Results are added below as each stage is completed.
 
 ## Scientific question
 
@@ -61,7 +61,7 @@ Study design and background preparation from August 2026; modelling and analysis
 4. Download the Station M observations (done, 26 November 2026)
 5. Calculate the observed winter mixed-layer depth and choose the baseline winter (done, 26 November 2026)
 6. Run GOTM at Station M with ERA5 forcing (Figure 1: model against observations) (done, 29 November 2026)
-7. Grid convergence test (Figure 2)
+7. Grid convergence test (Figure 2) (done, 5 December 2026)
 8. Verify the KPP and k-ω configurations
 9. Run the experiments: four closures, three vertical resolutions and three forcing strengths, with an analysis of variance to attribute the spread
 10. Write the report
@@ -102,6 +102,26 @@ Study design and background preparation from August 2026; modelling and analysis
 
 ![Model and observed mixed-layer depth at Station M, winter 2002 to 2003](figure1_station_m_keps.png)
 
+### Step 7: grid and time-step convergence
+- **Set-up:** the Step 6 k-ε run was repeated with 50, 125, 250 and 500 layers (20, 8, 4 and 2 m over 1,000 m) and, on the 4 m grid, with the time step halved from 3,600 s to 1,800 s, changing nothing else. The 20 m grid matches the layer spacing of a global ocean model at the depth of the winter mixed layer. The rerun of the 4 m reference reproduced the Step 6 mixed-layer depth exactly on all 262 days.
+- **Method:** the mixed-layer depth of each run is calculated with the Step 6 criterion. For each run the script records the February to March median, the deepest value and the first days on which the mixed layer passes 100 m and 200 m. The discretisation error is estimated from the 8, 4 and 2 m grids by Richardson extrapolation and the grid convergence index (Celik et al., 2008). The acceptance criterion was set before running: the 4 m grid and the 3,600 s time step are kept if, against the 2 m grid and the 1,800 s run, both depths change by less than 5 per cent and both dates by no more than 3 days.
+- **Result:**
+
+| Run | February to March median | Deepest value | Passes 100 m | Passes 200 m |
+|---|---|---|---|---|
+| 20 m, 3,600 s | 263.2 m | 287.0 m | 29 Nov 2002 | 11 Jan 2003 |
+| 8 m, 3,600 s | 263.5 m | 286.2 m | 28 Nov 2002 | 11 Jan 2003 |
+| 4 m, 3,600 s (reference) | 262.2 m | 285.3 m | 28 Nov 2002 | 11 Jan 2003 |
+| 2 m, 3,600 s | 262.0 m | 285.0 m | 29 Nov 2002 | 11 Jan 2003 |
+| 4 m, 1,800 s | 262.2 m | 285.1 m | 28 Nov 2002 | 11 Jan 2003 |
+
+- **Error estimation:** convergence is monotone for both measures. The grid convergence index is 0.01 per cent for the February to March median and 0.06 per cent for the deepest value (extrapolated values 262.0 m and 284.8 m), negligible against the 42 m autumn and winter RMSE of Step 6.
+- **Acceptance criterion:** all eight checks pass. Against the 2 m grid, the 4 m grid changes the two depths by 0.05 and 0.10 per cent and the two dates by at most one day; halving the time step changes them by at most 0.04 per cent and zero days.
+- **Resolution sensitivity:** the 20 m grid stays within 0.5 per cent of the 2 m grid for both winter measures. It differs mainly in October and early November, by up to about 15 m, when the mixed layer of 30 to 70 m spans only two or three layers. Two brief spring restratification events (about 20 to 24 April and 14 to 18 May) occur in every run, with onsets differing by about a day.
+- **Decision:** Steps 8 and 9 use 4 m layers and a 3,600 s time step as the reference resolution. The Step 9 experiment matrix uses grids of 20, 8 and 4 m. Grid convergence was verified for k-ε; if any closure's February to March median or deepest value differs by more than 5 per cent between the 8 m and 4 m grids in Step 9, that closure is rerun at 2 m.
+
+![Grid and time-step convergence of the Station M k-ε run](figure2_grid_convergence.png)
+
 ## Known limitations
 
 - A single-column model has no lateral advection, so heat and salt carried by currents are missing. In Step 6 this shows most clearly in spring, when the model restratifies about four weeks later than observed.
@@ -109,6 +129,7 @@ Study design and background preparation from August 2026; modelling and analysis
 - The freshwater flux (precipitation minus evaporation) is not yet included.
 - GOTM uses the UNESCO equation of state internally; TEOS-10 is used only to calculate the mixed-layer depth.
 - Results at one site and for one winter may not hold elsewhere.
+- Grid and time-step convergence (Step 7) was verified for the k-ε closure; the other closures are checked through the Step 9 grids.
 
 ## Repository structure
 
@@ -118,6 +139,7 @@ SETUP.md                     build instructions and configuration notes (planned
 my_papa_closures.png         Step 3 figure
 observed_mld_winters.png     Step 5 figure
 figure1_station_m_keps.png   Step 6 figure (Figure 1)
+figure2_grid_convergence.png Step 7 figure (Figure 2)
 config/
   gotm.yaml                  GOTM configuration for the Station M k-ε run
 scripts/
@@ -131,8 +153,12 @@ scripts/
   set_station_m_config.py    creates the Station M configuration from the GOTM Papa test case
   model_mld.py               daily model mixed-layer depth, same criterion as the observations
   figure_1.py                bias and RMSE, monthly heat fluxes and Figure 1
+  set_run_config.py          creates run folders that differ from the reference only in layers and time step
+  figure_2.py                convergence metrics, error estimation, acceptance criterion and Figure 2
   run_closures.py            runs a GOTM case with each of the four closures (planned)
   plot_closures.py           plots mixed-layer depth for each closure (planned)
+results/
+  step7_grid_metrics.csv     Step 7 metrics for each run
 data/raw/                    observations and forcing (not tracked; see SETUP.md)
 ```
 
@@ -145,6 +171,7 @@ data/raw/                    observations and forcing (not tracked; see SETUP.md
 5. Write the initial profiles with `scripts/make_initial_profiles.py` and create the configuration with `scripts/set_station_m_config.py`.
 6. Run `gotm` in the model folder.
 7. Calculate the model mixed-layer depth with `scripts/model_mld.py` and produce Figure 1 with `scripts/figure_1.py`.
+8. Create the Step 7 run folders with `scripts/set_run_config.py`, run `gotm` in each, calculate their mixed-layer depth with `scripts/model_mld.py`, and produce Figure 2 with `scripts/figure_2.py`.
 
 Raw data files are not stored in this repository. They are downloaded from their original providers.
 
