@@ -2,7 +2,7 @@
 
 An independent single-column modelling study of winter mixed-layer deepening at Ocean Weather Station M in the Norwegian Sea, using the General Ocean Turbulence Model (GOTM). The study compares four turbulence closures against observations, with verification, validation and error estimation. It applies established single-column modelling methods to a new combination of site, closures and experimental factors.
 
-**Status:** in progress. Steps 1 to 3 were completed on 20 November 2026, Steps 4 and 5 on 26 November 2026, Step 6 on 29 November 2026, Step 7 on 5 December 2026, and Step 8 on 24 December 2026. Results are added below as each stage is completed.
+**Status:** in progress. Steps 1 to 3 were completed on 20 November 2026, Steps 4 and 5 on 26 November 2026, Step 6 on 29 November 2026, Step 7 on 5 December 2026, and Steps 8 and 9 on 24 December 2026. Results are added below as each stage is completed.
 
 ## Scientific question
 
@@ -33,6 +33,7 @@ To my knowledge, no published study has combined observations from Ocean Weather
 | Period | One baseline winter, 12 September 2002 to 31 May 2003, chosen from the observations |
 | Model set-up | 1,000 m water column, 250 layers of 4 m, 1 h time step; initial temperature and salinity from the observed profile of 12 September 2002; salinity relaxation switched off |
 | Mixed-layer depth criterion | Density increase of 0.03 kg m⁻³ from the 10 m value |
+| Experiment matrix (Step 9) | 4 closures × 3 vertical grids (20, 8 and 4 m) × 3 heat-forcing levels (ERA5 unchanged, +15 and −15 W m⁻²) = 36 runs |
 | Density | TEOS-10 (`gsw` package), applied identically to model output and observations |
 
 ## Methodology and sources
@@ -50,7 +51,8 @@ The methodology combines established practice in single-column ocean modelling w
 | Validation data | Station M temperature and salinity profiles | Nilsen and Falck (2006) |
 | Mixed-layer depth | Density threshold of 0.03 kg m⁻³ relative to the 10 m value, with TEOS-10 potential density | de Boyer Montégut et al. (2004); IOC, SCOR and IAPSO (2010) |
 | Grid convergence and error estimation (Step 7) | Systematic grid refinement, Richardson extrapolation and the grid convergence index | Celik et al. (2008) |
-| Attribution of the spread between runs (Step 9) | Analysis of variance across closure, vertical resolution and forcing | Yip et al. (2011) |
+| Heat-forcing levels (Step 9) | Constant offsets of ±15 W m⁻², sized from published ERA5 heat-flux errors against ship and buoy measurements in the Iceland and Greenland Seas | Renfrew et al. (2021) |
+| Attribution of the spread between runs (Step 10) | Analysis of variance across closure, vertical resolution and forcing | Yip et al. (2011) |
 
 ## Plan and progress
 
@@ -64,8 +66,8 @@ Study design and background preparation from August 2026; modelling and analysis
 6. Run GOTM at Station M with ERA5 forcing (Figure 1: model against observations) (done, 29 November 2026)
 7. Grid convergence test (Figure 2) (done, 5 December 2026)
 8. Verify the k-ω, Mellor-Yamada 2.5 and KPP configurations (done, 24 December 2026)
-9. Run the experiments: four closures, three vertical resolutions and three forcing strengths, with an analysis of variance to attribute the spread
-10. Write the report
+9. Run the experiments: four closures, three vertical resolutions and three heat-forcing levels (done, 24 December 2026)
+10. Attribute the spread between runs with an analysis of variance and write the report
 
 ## Results so far
 
@@ -176,14 +178,52 @@ Study design and background preparation from August 2026; modelling and analysis
 - **KPP background mixing:** switching it off deepens the February to March median by 2.5 per cent and the deepest value by 4.0 per cent, above the 1 per cent threshold set before the run. KPP keeps its standard background mixing, and this effect counts as part of the closure factor in Steps 9 and 10.
 - **Decision:** four configurations enter Step 9: k-ε unchanged; KPP with background and shear mixing on and interior convection off; k-ω with the Galperin limit off; and Mellor-Yamada 2.5 with `eps_min` 10⁻⁹. Their February to March medians at Station M lie within 12 m of each other.
 
+### Step 9: the 36-run experiment matrix
+- **Purpose:** to measure how the winter mixed layer responds to the closure, the vertical grid and the surface heat flux when each is varied systematically and everything else is held fixed.
+- **Design:** the four closures of Step 8 are run on grids of 20, 8 and 4 m with three heat-forcing levels: weak (+15 W m⁻², less cooling), ref (ERA5 unchanged) and strong (−15 W m⁻², more cooling). The levels, metrics and rules were recorded in [`docs/step9_design.md`](docs/step9_design.md) before the first run. A dated addendum, written before any 2 m run, adds the acceptance limit for the 2 m test.
+- **Size of the forcing change:** Renfrew et al. (2021) report ERA5 biases in sensible plus latent heat flux of −14.5 W m⁻² against ship measurements over water and +5.2 W m⁻² against a buoy (sums calculated here; positive is heat leaving the ocean). An offset of 15 W m⁻² covers both. It equals 8.7 per cent of the mean net heat loss at Station M from 12 September to 28 February (172 W m⁻²). The authors link the larger ship bias to nearby sea ice, so 15 W m⁻² is an upper estimate for ice-free Station M.
+- **Checks:** all 36 runs finished normally and received the planned heat flux. The four 4 m reference runs reproduce the Step 8 mixed-layer depths exactly.
+
+**February to March median mixed-layer depth (m)**
+
+| Closure | Grid | weak | ref | strong |
+|---|---|---|---|---|
+| k-ε | 20 m | 247.0 | 263.2 | 280.8 |
+| k-ε | 8 m | 247.4 | 263.5 | 279.1 |
+| k-ε | 4 m | 246.4 | 262.2 | 277.3 |
+| KPP | 20 m | 283.1 | 299.2 | 301.3 |
+| KPP | 8 m | 263.6 | 279.4 | 294.8 |
+| KPP | 4 m | 250.8 | 267.2 | 283.0 |
+| k-ω | 20 m | 243.3 | 260.9 | 277.5 |
+| k-ω | 8 m | 242.1 | 257.9 | 273.5 |
+| k-ω | 4 m | 241.2 | 256.7 | 271.8 |
+| Mellor-Yamada 2.5 | 20 m | 256.2 | 273.4 | 288.4 |
+| Mellor-Yamada 2.5 | 8 m | 250.9 | 269.3 | 286.1 |
+| Mellor-Yamada 2.5 | 4 m | 249.9 | 268.3 | 284.9 |
+
+All five metrics of every run are in [`results/step9_matrix_metrics.csv`](results/step9_matrix_metrics.csv).
+
+![February to March median and deepest mixed layer of the 36 runs](step9_matrix.png)
+
+**Findings**
+- **Heat forcing:** stronger cooling deepens the median in all 12 combinations of closure and grid, by 15 to 19 m for each 15 W m⁻² in every case except one (KPP on the 20 m grid, from ref to strong). The densest water formed in the mixed layer becomes denser by about 0.03 kg m⁻³ for each step on average.
+- **Vertical grid:** k-ε, k-ω and Mellor-Yamada 2.5 change little with the grid: their medians on the 20 m and 4 m grids differ by at most 6.3 m. KPP is grid-sensitive: with ERA5 forcing its median is 299.2 m on the 20 m grid and 267.2 m on the 4 m grid. Van Roekel et al. (2018) describe the same deepening of KPP on coarse grids.
+- **KPP at 2 m:** KPP was the only closure to differ by more than 5 per cent between the 8 m and 4 m grids (largest difference 6.85 per cent), so it was rerun at 2 m. The 4 m and 2 m grids differ by at most 1.78 per cent, within the 5 per cent limit fixed before the rerun, and the 4 m grid is accepted for KPP.
+- **KPP on the 20 m grid:** the mixed layer deepens in steps of about one layer. The ref and strong runs wait on the same step near 300 m for several weeks, so their medians differ by only 2.1 m. The mean differs by 10.6 m, against 15 to 16 m on the finer grids.
+- **Mean effects:** averaged over the other two factors, the median spans 31 m across the forcing levels, 22 m across the closures and 10 m across the grids. For the deepest value the spans are 41, 42 and 15 m. Step 10 will turn these effects and their interactions into shares of the variance.
+
+![KPP on four grids and at three forcing levels](step9_kpp_grid_check.png)
+
 ## Known limitations
 
 - A single-column model has no lateral advection, so heat and salt carried by currents are missing. In Step 6 this shows most clearly in spring, when the model restratifies about four weeks later than observed.
-- The surface forcing comes from a reanalysis and carries its own uncertainty.
+- The surface forcing comes from a reanalysis and carries its own uncertainty. Step 9 varies only the heat flux; errors in wind stress and shortwave radiation are not tested.
+- The heat-forcing range of Step 9 is based on measurements from nearby seas and is an upper estimate for Station M. The size of each factor's effect depends on the range chosen for it.
 - The freshwater flux (precipitation minus evaporation) is not yet included.
 - GOTM uses the UNESCO equation of state internally; TEOS-10 is used only to calculate the mixed-layer depth.
 - Results at one site and for one winter may not hold elsewhere.
-- Grid and time-step convergence (Step 7) was verified for the k-ε closure; the other closures are checked through the Step 9 grids.
+- Grid and time-step convergence (Step 7) was verified for the k-ε closure. The vertical grids of the other closures were checked in Step 9 (KPP also at 2 m); their time step was not tested separately.
+- KPP on the 20 m grid is not grid-converged. It stays in the experiment matrix, so it contributes to the measured effect of the grid and to its interaction with the closure.
 - The Mellor-Yamada 2.5 dissipation floor was chosen by trial (Step 8), so its results depend on this setting.
 - The KPP interior convection scheme is switched off because of a defect in GOTM v6.0.8.
 
@@ -199,8 +239,12 @@ figure2_grid_convergence.png Step 7 figure (Figure 2)
 step8_benchmark_entrainment.png  Step 8 figure: entrainment benchmark
 step8_papa_closures.png      Step 8 figure: SST at Station Papa
 step8_station_m_closures.png Step 8 figure: mixed-layer depth at Station M
+step9_matrix.png             Step 9 figure: median and deepest value of the 36 runs
+step9_kpp_grid_check.png     Step 9 figure: KPP on four grids and at three forcing levels
 config/
   gotm.yaml                  GOTM configuration for the Station M k-ε run
+docs/
+  step9_design.md            Step 9 design note: factors, metrics and rules, written before the runs
 scripts/
   inspect_station_m.py       summarises the Station M files (records, profiles, depths, quality flags)
   winter_coverage.py         counts usable profiles in each winter to choose the baseline winter
@@ -220,6 +264,14 @@ scripts/
   benchmark_check.py         benchmark pass criterion and figure
   papa_closures.py           SST and mixed-layer metrics at Station Papa, and figure
   station_m_closures.py      bias, RMSE and winter metrics of the closures at Station M, and figure
+  forcing_levels.py          compares the heat-flux offset with the ERA5 heat loss at Station M
+  check_offset.py            checks that the offset changes the heat flux of a run and nothing else
+  make_matrix.py             builds and checks the 36 run folders of Step 9
+  check_matrix.py            checks the output of the 36 runs (times, layers, missing values, heat flux)
+  matrix_metrics.py          winter metrics of every Step 9 run in one table
+  matrix_checks.py           physical check and 2 m rule of the design note
+  kpp_grid_check.py          KPP at 4 m against 2 m, step-like deepening at 20 m, and figure
+  matrix_figure.py           mean effect of each factor and the Step 9 figure
   run_closures.py            runs a GOTM case with each of the four closures (planned)
   plot_closures.py           plots mixed-layer depth for each closure (planned)
 results/
@@ -227,6 +279,8 @@ results/
   step8_benchmark_metrics.csv  Step 8 benchmark results
   step8_papa_metrics.csv     Step 8 metrics at Station Papa
   step8_station_m_metrics.csv  Step 8 metrics at Station M
+  step9_matrix_metrics.csv   Step 9 metrics of the 36 runs
+  step9_kpp_2m_metrics.csv   Step 9 metrics of the three KPP runs at 2 m
 data/raw/                    observations and forcing (not tracked; see SETUP.md)
 ```
 
@@ -241,6 +295,7 @@ data/raw/                    observations and forcing (not tracked; see SETUP.md
 7. Calculate the model mixed-layer depth with `scripts/model_mld.py` and produce Figure 1 with `scripts/figure_1.py`.
 8. Create the Step 7 run folders with `scripts/set_run_config.py`, run `gotm` in each, calculate their mixed-layer depth with `scripts/model_mld.py`, and produce Figure 2 with `scripts/figure_2.py`.
 9. For Step 8, write full configurations with `gotm --write_yaml <file> --detail full`, build the benchmark with `scripts/make_benchmark_config.py`, create each closure run with `scripts/set_closure_config.py` and run `gotm` in each folder. Then use `scripts/benchmark_mld.py` and `scripts/benchmark_check.py` for the benchmark, `scripts/papa_closures.py` for Station Papa, and `scripts/model_mld.py` and `scripts/station_m_closures.py` for Station M. The benchmark and Papa cases come from the GOTM test cases (`entrainment` and `ows_papa`).
+10. For Step 9, build the run folders with `scripts/make_matrix.py`, run `gotm` in each and check the output with `scripts/check_matrix.py`. Apply `scripts/model_mld.py` to every run, then use `scripts/matrix_metrics.py`, `scripts/matrix_checks.py`, `scripts/kpp_grid_check.py` (after the three KPP runs at 2 m) and `scripts/matrix_figure.py`. The usage line at the top of each script lists its inputs.
 
 Raw data files are not stored in this repository. They are downloaded from their original providers.
 
@@ -271,6 +326,7 @@ An AI assistant (Claude, Anthropic) was used for brainstorming during the develo
 - Mellor, G. L. and Yamada, T. (1982). Development of a turbulence closure model for geophysical fluid problems. *Reviews of Geophysics and Space Physics*, 20, 851–875.
 - Nilsen, J. E. Ø. and Falck, E. (2006). Variations of mixed layer properties in the Norwegian Sea for the period 1948–1999. *Progress in Oceanography*, 70, 58–90. https://doi.org/10.1016/j.pocean.2006.03.014
 - Price, J. F. (1979). On the scaling of stress-driven entrainment experiments. *Journal of Fluid Mechanics*, 90, 509–529. https://doi.org/10.1017/S0022112079002366
+- Renfrew, I. A., Barrell, C., Elvidge, A. D., Brooke, J. K., Duscha, C., King, J. C. et al. (2021). An evaluation of surface meteorology and fluxes over the Iceland and Greenland Seas in ERA5 reanalysis: the impact of sea ice distribution. *Quarterly Journal of the Royal Meteorological Society*, 147, 691–712. https://doi.org/10.1002/qj.3941
 - Umlauf, L. and Burchard, H. (2005). Second-order turbulence closure models for geophysical boundary layers. *Continental Shelf Research*, 25, 795–827.
 - Umlauf, L., Burchard, H. and Hutter, K. (2003). Extending the k–ω turbulence model towards oceanic applications. *Ocean Modelling*, 5, 195–218.
 - Van Roekel, L., Adcroft, A. J., Danabasoglu, G., Griffies, S. M., Kauffman, B., Large, W. et al. (2018). The KPP boundary layer scheme for the ocean: revisiting its formulation and benchmarking one-dimensional simulations relative to LES. *Journal of Advances in Modeling Earth Systems*, 10, 2647–2685. https://doi.org/10.1029/2018MS001336
