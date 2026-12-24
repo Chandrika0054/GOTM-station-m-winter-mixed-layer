@@ -1,0 +1,4 @@
+run,closure,layer_m,forcing,offset_w_m2,febmar_median_m,deepest_m,deepest_date,past_100m,past_100m_days,past_200m,past_200m_days,densest_kg_m3,densest_date
+kpp_2m_weak,kpp,2,weak,15.0,248.051,272.992,2003-04-14,2002-12-06,85,2003-01-19,129,27.73114,2003-04-06
+kpp_2m_ref,kpp,2,ref,0.0,264.721,295.386,2003-05-07,2002-11-20,69,2003-01-12,122,27.76354,2003-05-05
+kpp_2m_strong,kpp,2,strong,-15.0,280.875,318.335,2003-05-07,2002-11-17,66,2003-01-03,113,27.79596,2003-05-05
