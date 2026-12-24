@@ -2,7 +2,7 @@
 
 An independent single-column modelling study of winter mixed-layer deepening at Ocean Weather Station M in the Norwegian Sea, using the General Ocean Turbulence Model (GOTM). The study compares four turbulence closures against observations, with verification, validation and error estimation. It applies established single-column modelling methods to a new combination of site, closures and experimental factors.
 
-**Status:** in progress. Steps 1 to 3 were completed on 20 November 2026, Steps 4 and 5 on 26 November 2026, Step 6 on 29 November 2026, and Step 7 on 5 December 2026. Results are added below as each stage is completed.
+**Status:** in progress. Steps 1 to 3 were completed on 20 November 2026, Steps 4 and 5 on 26 November 2026, Step 6 on 29 November 2026, Step 7 on 5 December 2026, and Step 8 on 24 December 2026. Results are added below as each stage is completed.
 
 ## Scientific question
 
@@ -45,6 +45,7 @@ The methodology combines established practice in single-column ocean modelling w
 | K-profile closure | KPP, implemented through CVMix | Large et al. (1994); Li et al. (2021) |
 | Closure intercomparison | Closures compared under identical forcing, grid and initial conditions | Burchard and Bolding (2001); Li et al. (2019) |
 | Model verification | Reproduction of the GOTM reference case at Ocean Weather Station Papa | GOTM test cases; Acreman and Jeffery (2007) |
+| Closure verification (Step 8) | Stress-driven entrainment benchmark against the empirical deepening law, with the mixed-layer depth taken at the maximum buoyancy frequency | Kato and Phillips (1969); Price (1979); Van Roekel et al. (2018) |
 | Surface forcing | Hourly ERA5 heat and momentum fluxes, prescribed directly | Hersbach et al. (2020) |
 | Validation data | Station M temperature and salinity profiles | Nilsen and Falck (2006) |
 | Mixed-layer depth | Density threshold of 0.03 kg m⁻³ relative to the 10 m value, with TEOS-10 potential density | de Boyer Montégut et al. (2004); IOC, SCOR and IAPSO (2010) |
@@ -62,7 +63,7 @@ Study design and background preparation from August 2026; modelling and analysis
 5. Calculate the observed winter mixed-layer depth and choose the baseline winter (done, 26 November 2026)
 6. Run GOTM at Station M with ERA5 forcing (Figure 1: model against observations) (done, 29 November 2026)
 7. Grid convergence test (Figure 2) (done, 5 December 2026)
-8. Verify the KPP and k-ω configurations
+8. Verify the k-ω, Mellor-Yamada 2.5 and KPP configurations (done, 24 December 2026)
 9. Run the experiments: four closures, three vertical resolutions and three forcing strengths, with an analysis of variance to attribute the spread
 10. Write the report
 
@@ -72,7 +73,7 @@ Study design and background preparation from August 2026; modelling and analysis
 - All four closures ran successfully under identical forcing.
 - k-ε and KPP agree closely for most of the year: about 80 m in late winter and 10 to 25 m in summer.
 - Mellor-Yamada 2.5 is noisier and shallower in winter (mostly 40 to 60 m).
-- k-ω stays near 10 m from June to October; this will be checked in Step 8 before its results are used.
+- k-ω stays near 10 m from June to October. Step 8 traces this to the Galperin length-scale limit.
 
 ![Mixed-layer depth for four closures at Station Papa](my_papa_closures.png)
 
@@ -122,6 +123,59 @@ Study design and background preparation from August 2026; modelling and analysis
 
 ![Grid and time-step convergence of the Station M k-ε run](figure2_grid_convergence.png)
 
+### Step 8: verification of the closure configurations
+- **Purpose:** each closure must behave correctly in simpler cases before its Station M results are compared in Step 9. Three tests were used: an idealised entrainment benchmark, Ocean Weather Station Papa, and the Station M winter.
+- **Set-up:** all runs use the Station M turbulence settings, and only the closure settings change. The k-ε configuration of Step 6 is the reference; its rerun reproduced the Step 7 mixed-layer depths exactly.
+
+**Test 1: entrainment benchmark.** A constant wind stress (friction velocity 0.01 m s⁻¹) deepens a mixed layer into linearly stratified water (N² = 10⁻⁴ s⁻²) for 24 hours. A run passes if its final depth lies within 10 per cent of the empirical law of Kato and Phillips (1969), 30.9 m, and the maximum N² exceeds its initial value (ratio r above 1). The 10 per cent tolerance was set first. The condition on r was added after preliminary tests, because a run without any density interface could meet the depth tolerance by chance.
+
+| Configuration | Depth at 24 h | Error | Ratio r | Verdict |
+|---|---|---|---|---|
+| k-ε | 30.5 m | −1.2% | 2.86 | pass |
+| KPP | 29.5 m | −4.4% | 7.16 | pass |
+| k-ω, Galperin limit on (0.53) | 30.0 m | −2.8% | 3.25 | pass |
+| k-ω, Galperin limit off | 30.0 m | −2.8% | 2.86 | pass |
+| Mellor-Yamada 2.5, original floors | 30.0 m | −2.8% | 0.00 | fail |
+| Mellor-Yamada 2.5, `eps_min` 10⁻⁸ | 30.5 m | −1.2% | 3.48 | pass |
+| Mellor-Yamada 2.5, `eps_min` 10⁻⁹ | 30.5 m | −1.2% | 2.66 | pass |
+
+![Entrainment benchmark for each closure configuration](step8_benchmark_entrainment.png)
+
+**Test 2: Ocean Weather Station Papa.** The modelled sea surface temperature (SST) is compared with the observed SST of the GOTM Papa case (observed August 1961 mean: 13.8 °C).
+
+| Configuration | SST RMSE | August SST | Median mixed layer, June to September | Median mixed layer, February to March |
+|---|---|---|---|---|
+| k-ε | 0.68 °C | 14.1 °C | 18.0 m | 57.6 m |
+| KPP | 1.01 °C | 12.4 °C | 24.2 m | 77.3 m |
+| k-ω, Galperin limit 0.53 | 8.40 °C | 32.3 °C | 10.2 m | 36.8 m |
+| k-ω, Galperin limit 0.27 | 2.88 °C | 19.6 °C | 10.6 m | 47.4 m |
+| k-ω, Galperin limit off | 1.23 °C | 12.4 °C | 12.2 m | 52.5 m |
+| Mellor-Yamada 2.5, original floors | 4.24 °C | 6.0 °C | 28.7 m | 37.8 m |
+| Mellor-Yamada 2.5, `eps_min` 10⁻⁸ | 6.06 °C | 25.9 °C | 10.2 m | 51.1 m |
+| Mellor-Yamada 2.5, `eps_min` 10⁻⁹ | 1.64 °C | 16.4 °C | 11.0 m | 48.8 m |
+
+![Sea surface temperature at Station Papa for each closure configuration](step8_papa_closures.png)
+
+**Test 3: Station M, winter 2002 to 2003.** Bias and RMSE are calculated as in Step 6 (12 September to 28 February, 93 profiles). No pass criterion was set for this test, so it shows consistency between the closures.
+
+| Configuration | Bias | RMSE | February to March median | Deepest value |
+|---|---|---|---|---|
+| k-ε | +11.4 m | 41.6 m | 262.2 m | 285.3 m |
+| KPP | +17.2 m | 43.1 m | 267.2 m | 300.4 m |
+| KPP, background mixing off | +27.2 m | 46.4 m | 273.8 m | 312.3 m |
+| k-ω, Galperin limit on (0.53) | +5.2 m | 41.7 m | 255.5 m | 280.4 m |
+| k-ω, Galperin limit off | +9.0 m | 40.2 m | 256.7 m | 281.7 m |
+| Mellor-Yamada 2.5, original floors | +354.7 m | 439.5 m | mixed to the bottom | 977.6 m |
+| Mellor-Yamada 2.5, `eps_min` 10⁻⁹ | +16.9 m | 41.6 m | 268.3 m | 299.9 m |
+
+![Mixed-layer depth at Station M for each closure configuration](step8_station_m_closures.png)
+
+**Findings**
+- **k-ω:** the length-scale limit of Galperin et al. (1988) traps summer heat at the surface at Papa. Switching it off reduces the SST RMSE from 8.40 to 1.23 °C.
+- **Mellor-Yamada 2.5:** GOTM sets a lower bound on the length scale from the floors of turbulent kinetic energy and dissipation. With the original floors (`k_min` 10⁻⁶, `eps_min` 10⁻¹²) this bound is 146 m, which causes strong false mixing in quiet water. Raising `eps_min` to 10⁻⁹ removes the problem. This value was found by trial, and the closure is sensitive to it: 10⁻⁸ passes the benchmark and fails to reproduce the SST at Papa.
+- **KPP background mixing:** switching it off deepens the February to March median by 2.5 per cent and the deepest value by 4.0 per cent, above the 1 per cent threshold set before the run. KPP keeps its standard background mixing, and this effect counts as part of the closure factor in Steps 9 and 10.
+- **Decision:** four configurations enter Step 9: k-ε unchanged; KPP with background and shear mixing on and interior convection off; k-ω with the Galperin limit off; and Mellor-Yamada 2.5 with `eps_min` 10⁻⁹. Their February to March medians at Station M lie within 12 m of each other.
+
 ## Known limitations
 
 - A single-column model has no lateral advection, so heat and salt carried by currents are missing. In Step 6 this shows most clearly in spring, when the model restratifies about four weeks later than observed.
@@ -130,6 +184,8 @@ Study design and background preparation from August 2026; modelling and analysis
 - GOTM uses the UNESCO equation of state internally; TEOS-10 is used only to calculate the mixed-layer depth.
 - Results at one site and for one winter may not hold elsewhere.
 - Grid and time-step convergence (Step 7) was verified for the k-ε closure; the other closures are checked through the Step 9 grids.
+- The Mellor-Yamada 2.5 dissipation floor was chosen by trial (Step 8), so its results depend on this setting.
+- The KPP interior convection scheme is switched off because of a defect in GOTM v6.0.8.
 
 ## Repository structure
 
@@ -140,6 +196,9 @@ my_papa_closures.png         Step 3 figure
 observed_mld_winters.png     Step 5 figure
 figure1_station_m_keps.png   Step 6 figure (Figure 1)
 figure2_grid_convergence.png Step 7 figure (Figure 2)
+step8_benchmark_entrainment.png  Step 8 figure: entrainment benchmark
+step8_papa_closures.png      Step 8 figure: SST at Station Papa
+step8_station_m_closures.png Step 8 figure: mixed-layer depth at Station M
 config/
   gotm.yaml                  GOTM configuration for the Station M k-ε run
 scripts/
@@ -155,10 +214,19 @@ scripts/
   figure_1.py                bias and RMSE, monthly heat fluxes and Figure 1
   set_run_config.py          creates run folders that differ from the reference only in layers and time step
   figure_2.py                convergence metrics, error estimation, acceptance criterion and Figure 2
+  make_benchmark_config.py   builds the entrainment benchmark with the Station M turbulence settings
+  set_closure_config.py      creates a run folder for one closure, with optional extra settings
+  benchmark_mld.py           hourly benchmark mixed-layer depth, validity ratio and empirical depth
+  benchmark_check.py         benchmark pass criterion and figure
+  papa_closures.py           SST and mixed-layer metrics at Station Papa, and figure
+  station_m_closures.py      bias, RMSE and winter metrics of the closures at Station M, and figure
   run_closures.py            runs a GOTM case with each of the four closures (planned)
   plot_closures.py           plots mixed-layer depth for each closure (planned)
 results/
   step7_grid_metrics.csv     Step 7 metrics for each run
+  step8_benchmark_metrics.csv  Step 8 benchmark results
+  step8_papa_metrics.csv     Step 8 metrics at Station Papa
+  step8_station_m_metrics.csv  Step 8 metrics at Station M
 data/raw/                    observations and forcing (not tracked; see SETUP.md)
 ```
 
@@ -172,6 +240,7 @@ data/raw/                    observations and forcing (not tracked; see SETUP.md
 6. Run `gotm` in the model folder.
 7. Calculate the model mixed-layer depth with `scripts/model_mld.py` and produce Figure 1 with `scripts/figure_1.py`.
 8. Create the Step 7 run folders with `scripts/set_run_config.py`, run `gotm` in each, calculate their mixed-layer depth with `scripts/model_mld.py`, and produce Figure 2 with `scripts/figure_2.py`.
+9. For Step 8, write full configurations with `gotm --write_yaml <file> --detail full`, build the benchmark with `scripts/make_benchmark_config.py`, create each closure run with `scripts/set_closure_config.py` and run `gotm` in each folder. Then use `scripts/benchmark_mld.py` and `scripts/benchmark_check.py` for the benchmark, `scripts/papa_closures.py` for Station Papa, and `scripts/model_mld.py` and `scripts/station_m_closures.py` for Station M. The benchmark and Papa cases come from the GOTM test cases (`entrainment` and `ows_papa`).
 
 Raw data files are not stored in this repository. They are downloaded from their original providers.
 
@@ -194,13 +263,17 @@ An AI assistant (Claude, Anthropic) was used for brainstorming during the develo
 - Damerell, G. M., Heywood, K. J., Calvert, D., Grant, A. L. M., Bell, M. J. and Belcher, S. E. (2020). A comparison of five surface mixed layer models with a year of observations in the North Atlantic. *Progress in Oceanography*, 187, 102316. https://doi.org/10.1016/j.pocean.2020.102316
 - de Boyer Montégut, C., Madec, G., Fischer, A. S., Lazar, A. and Iudicone, D. (2004). Mixed layer depth over the global ocean: an examination of profile data and a profile-based climatology. *Journal of Geophysical Research*, 109, C12003. https://doi.org/10.1029/2004JC002378
 - Fernandez, V., Umlauf, L., Dobricic, S., Burchard, H. and Pinardi, N. (2006). Validation and intercomparison of two vertical-mixing schemes in the Mediterranean Sea. *Ocean Science Discussions*, 3, 1945–1976 (discussion paper).
+- Galperin, B., Kantha, L. H., Hassid, S. and Rosati, A. (1988). A quasi-equilibrium turbulent energy model for geophysical flows. *Journal of the Atmospheric Sciences*, 45, 55–62.
+- Kato, H. and Phillips, O. M. (1969). On the penetration of a turbulent layer into stratified fluid. *Journal of Fluid Mechanics*, 37, 643–655.
 - Large, W. G., McWilliams, J. C. and Doney, S. C. (1994). Oceanic vertical mixing: a review and a model with a nonlocal boundary layer parameterization. *Reviews of Geophysics*, 32, 363–403.
 - Li, Q., Reichl, B. G., Fox-Kemper, B., Adcroft, A. J., Belcher, S. E., Danabasoglu, G. et al. (2019). Comparing ocean surface boundary vertical mixing schemes including Langmuir turbulence. *Journal of Advances in Modeling Earth Systems*, 11, 3545–3592. https://doi.org/10.1029/2019MS001810
 - Li, Q., Bruggeman, J., Burchard, H., Klingbeil, K., Umlauf, L. and Bolding, K. (2021). Integrating CVMix into GOTM (v6.0): a consistent framework for testing, comparing, and applying ocean mixing schemes. *Geoscientific Model Development*, 14, 4261–4282. https://doi.org/10.5194/gmd-14-4261-2021
 - Mellor, G. L. and Yamada, T. (1982). Development of a turbulence closure model for geophysical fluid problems. *Reviews of Geophysics and Space Physics*, 20, 851–875.
 - Nilsen, J. E. Ø. and Falck, E. (2006). Variations of mixed layer properties in the Norwegian Sea for the period 1948–1999. *Progress in Oceanography*, 70, 58–90. https://doi.org/10.1016/j.pocean.2006.03.014
+- Price, J. F. (1979). On the scaling of stress-driven entrainment experiments. *Journal of Fluid Mechanics*, 90, 509–529. https://doi.org/10.1017/S0022112079002366
 - Umlauf, L. and Burchard, H. (2005). Second-order turbulence closure models for geophysical boundary layers. *Continental Shelf Research*, 25, 795–827.
 - Umlauf, L., Burchard, H. and Hutter, K. (2003). Extending the k–ω turbulence model towards oceanic applications. *Ocean Modelling*, 5, 195–218.
+- Van Roekel, L., Adcroft, A. J., Danabasoglu, G., Griffies, S. M., Kauffman, B., Large, W. et al. (2018). The KPP boundary layer scheme for the ocean: revisiting its formulation and benchmarking one-dimensional simulations relative to LES. *Journal of Advances in Modeling Earth Systems*, 10, 2647–2685. https://doi.org/10.1029/2018MS001336
 - Yip, S., Ferro, C. A. T., Stephenson, D. B. and Hawkins, E. (2011). A simple, coherent framework for partitioning uncertainty in climate predictions. *Journal of Climate*, 24, 4634–4643. https://doi.org/10.1175/2011JCLI4085.1
 
 ## Author
