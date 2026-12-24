@@ -82,8 +82,8 @@ Study design and background preparation from August 2026; modelling and analysis
 ### Step 5: observed winter mixed layer at Station M
 - **Data:** OceanSITES Station M CTD record, 1948 to 2009, using only measurements where both temperature and salinity are flagged as good (105,018 of 114,951 records).
 - **Method:** TEOS-10 potential density (gsw); the mixed-layer depth is where density first exceeds its 10 m value by 0.03 kg m⁻³, interpolated between sampling levels.
-- **Baseline winter:** September 2002 to May 2003, chosen for its vertical resolution (10 sampling levels in the top 500 m) and regular sampling (no gap longer than 21 days).
-- **Result:** the typical mixed layer deepens from about 20 m in September to about 240 to 270 m in mid-February, then restratifies to 10 to 20 m by late May. The deepest single profile reached 345 m on 14 February 2003. This range is consistent with the seasonal cycle reported for the station by Nilsen and Falck (2006).
+- **Baseline winter:** September 2002 to May 2003, chosen for its vertical resolution (10 sampling levels in the top 500 m) and regular sampling (no gap longer than 22 days between usable profiles).
+- **Result:** the typical mixed layer deepens from about 20 m in September to about 240 to 270 m in mid-February. It shoals abruptly to about 80 m at the end of February, deepens again to about 150 m in March, and restratifies to 10 to 20 m by late May. The deepest single profile reached 345 m on 14 February 2003. This range is consistent with the seasonal cycle reported for the station by Nilsen and Falck (2006).
 - This winter is the baseline for all model runs from Step 6 onwards.
 
 ![Observed mixed-layer depth at Station M](observed_mld_winters.png)
@@ -100,7 +100,7 @@ Study design and background preparation from August 2026; modelling and analysis
 | 1 March to 31 May | 50 | +170 m | 188 m |
 
 - **Autumn and winter:** the deepening from about 20 m in September to more than 250 m in February is reproduced well.
-- **Spring:** the model mixed layer stays deep for about four weeks too long. It reaches its deepest value, 285 m, on 14 April 2003, while the observed mixed layer is already restratifying.
+- **Spring:** the model mixed layer stays deep too long. The observed running median remains shallower than 100 m from 3 April, and the modelled mixed layer from 18 May, about six weeks later. The model reaches its deepest value, 285 m, on 14 April 2003, while the observed mixed layer is already restratifying.
 - **Interpretation:** the ERA5 surface heat flux still cools the ocean in March (net −90 W m⁻²) and April (−33 W m⁻²), and turns to warming only in May (+60 W m⁻²). Under continued surface cooling a single-column model cannot restratify. The earlier observed restratification therefore points to processes the model does not contain, such as lateral advection of lighter water, eddy-driven restratification and possibly freshwater input. This interpretation is consistent with Damerell et al. (2020), who partly attributed excessively deep winter mixed layers in five one-dimensional models to missing submesoscale restratification.
 
 ![Model and observed mixed-layer depth at Station M, winter 2002 to 2003](figure1_station_m_keps.png)
@@ -120,7 +120,7 @@ Study design and background preparation from August 2026; modelling and analysis
 
 - **Error estimation:** convergence is monotone for both measures. The grid convergence index is 0.01 per cent for the February to March median and 0.06 per cent for the deepest value (extrapolated values 262.0 m and 284.8 m), negligible against the 42 m autumn and winter RMSE of Step 6.
 - **Acceptance criterion:** all eight checks pass. Against the 2 m grid, the 4 m grid changes the two depths by 0.05 and 0.10 per cent and the two dates by at most one day; halving the time step changes them by at most 0.04 per cent and zero days.
-- **Resolution sensitivity:** the 20 m grid stays within 0.5 per cent of the 2 m grid for both winter measures. It differs mainly in October and early November, by up to about 15 m, when the mixed layer of 30 to 70 m spans only two or three layers. Two brief spring restratification events (about 20 to 24 April and 14 to 18 May) occur in every run, with onsets differing by about a day.
+- **Resolution sensitivity:** the 20 m grid stays within 0.5 per cent of the 2 m grid for the February to March median and 0.7 per cent for the deepest value. It differs mainly in October and early November, by up to about 15 m, when the mixed layer of 30 to 70 m spans only two or three layers. Two brief spring restratification events (about 20 to 22 April and around 13 May) occur in every run, before the lasting restratification of mid-May.
 - **Decision:** Steps 8 and 9 use 4 m layers and a 3,600 s time step as the reference resolution. The Step 9 experiment matrix uses grids of 20, 8 and 4 m. Grid convergence was verified for k-ε; if any closure's February to March median or deepest value differs by more than 5 per cent between the 8 m and 4 m grids in Step 9, that closure is rerun at 2 m.
 
 ![Grid and time-step convergence of the Station M k-ε run](figure2_grid_convergence.png)
@@ -216,13 +216,16 @@ All five metrics of every run are in [`results/step9_matrix_metrics.csv`](result
 
 ## Known limitations
 
-- A single-column model has no lateral advection, so heat and salt carried by currents are missing. In Step 6 this shows most clearly in spring, when the model restratifies about four weeks later than observed.
+- A single-column model has no lateral advection, so heat and salt carried by currents are missing. In Step 6 this shows most clearly in spring, when the model restratifies about six weeks later than observed (last day deeper than 100 m).
 - The surface forcing comes from a reanalysis and carries its own uncertainty. Step 9 varies only the heat flux; errors in wind stress and shortwave radiation are not tested.
 - The heat-forcing range of Step 9 is based on measurements from nearby seas and is an upper estimate for Station M. The size of each factor's effect depends on the range chosen for it.
 - The freshwater flux (precipitation minus evaporation) is not yet included.
 - GOTM uses the UNESCO equation of state internally; TEOS-10 is used only to calculate the mixed-layer depth.
 - Results at one site and for one winter may not hold elsewhere.
 - Grid and time-step convergence (Step 7) was verified for the k-ε closure. The vertical grids of the other closures were checked in Step 9 (KPP also at 2 m); their time step was not tested separately.
+- The February to March median measures the response of the model and is not a validated depth. The observed mixed layer already shoals at the end of February 2003, so the 25 observed profiles of February and March have a median of 202 m, against 261 m for the k-ε reference run at the same times. From 1 to 21 February the same run is 1 m deeper than the observed running median on average (RMSE 15 m).
+- In all 36 runs of Step 9 the deepest mixed layer and the densest water occur in April or May, when the model restratifies later than observed. These two metrics also describe the model only.
+- Five profiles of the baseline winter are mixed down to their deepest sampling level (200 m) and give no mixed-layer depth. They are left out, so the observed winter depths are slightly underestimated.
 - KPP on the 20 m grid is not grid-converged. It stays in the experiment matrix, so it contributes to the measured effect of the grid and to its interaction with the closure.
 - The Mellor-Yamada 2.5 dissipation floor was chosen by trial (Step 8), so its results depend on this setting.
 - The KPP interior convection scheme is switched off because of a defect in GOTM v6.0.8.
@@ -306,8 +309,9 @@ An AI assistant (Claude, Anthropic) was used for brainstorming during the develo
 ## Data and software
 
 - GOTM: https://gotm.net and https://github.com/gotm-model/code
-- Station M observations: OceanSITES, https://www.ncei.noaa.gov/data/oceans/ndbc/oceansites/DATA/STATION-M/
-- ERA5: Hersbach, H. et al. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146, 1999–2049.
+- Station M observations: OceanSITES, file `OS_STATION-M-1_194810_D_CTD.nc`, https://www.ncei.noaa.gov/data/oceans/ndbc/oceansites/DATA/STATION-M/ (institution: Bjerknes Centre for Climate Research; principal investigator: Svein Østerhus). These data were collected and made freely available by the OceanSITES project and the national programs that contribute to it.
+- ERA5: Copernicus Climate Change Service (2023). ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS). https://doi.org/10.24381/cds.adbb2d47 (accessed November 2026). Described by Hersbach, H. et al. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146, 1999–2049.
+- The results contain modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
 - TEOS-10: IOC, SCOR and IAPSO (2010). *The international thermodynamic equation of seawater 2010*. https://www.teos-10.org
 
 ## References
