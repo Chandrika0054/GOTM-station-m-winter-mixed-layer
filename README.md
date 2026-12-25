@@ -306,7 +306,7 @@ Raw data files are not stored in this repository. They are downloaded from their
 
 ## Use of AI assistance
 
-Claude (Anthropic) assisted with brainstorming the study design, drafting code, and the literature review. I ran all the simulations and checked the results myself, and I take full responsibility for the work.
+Claude (Anthropic) assisted with the literature review, brainstorming the study design and drafting code. I ran all the simulations and checked the results against observations and reference cases, and I take full responsibility for the work.
 
 ## Data and software
 
