@@ -2,6 +2,8 @@
 
 An independent single-column modelling study of winter mixed-layer deepening at Ocean Weather Station M in the Norwegian Sea, using the General Ocean Turbulence Model (GOTM). The study compares four turbulence closures against observations, with verification, validation and error estimation. It applies established single-column modelling methods to a new combination of site, closures and experimental factors.
 
+This study was inspired by Reffray et al. (2015), who tested several turbulence closures on different vertical grids and time steps in a one-dimensional ocean model at Station Papa. Their work led me to ask how much these choices matter for winter mixing at Station M in the Norwegian Sea. Like their study, mine combines every closure with every vertical grid and tests the closures against the entrainment law of Kato and Phillips (1969). I added the KPP closure and varied the surface heat flux in the main experiment, with levels based on the ERA5 errors reported by Renfrew et al. (2021). The study also builds on the closure comparisons of Burchard and Bolding (2001) and Li et al. (2019), the grid-error procedure of Celik et al. (2008), and the variance approach of Yip et al. (2011).
+
 **Status:** in progress. Steps 1 to 3 were completed on 20 November 2026, Steps 4 and 5 on 26 November 2026, Step 6 on 29 November 2026, Step 7 on 5 December 2026, and Steps 8 and 9 on 24 December 2026. Results are added below as each stage is completed.
 
 ## Scientific question
@@ -19,7 +21,7 @@ Winter mixing in the Nordic Seas links air-sea heat loss to the formation of den
 - **One-dimensional models against North Atlantic observations.** Damerell et al. (2020) compared five mixed-layer models forced by ERA-Interim with a year of glider observations in the northeast Atlantic. All five produced winter mixed layers that were too deep, which the authors partly attributed to the absence of submesoscale restratification in one-dimensional models.
 - **The mixed layer at Station M.** Nilsen and Falck (2006) analysed the Station M record and found mixed-layer depths of about 20 m in summer and about 300 m in winter.
 
-To my knowledge, no published study has combined observations from Ocean Weather Station M with an intercomparison of these four closures, a formal grid convergence assessment and a variance-based attribution of the spread between runs. A systematic literature review will precede the final report (Step 10).
+To my knowledge, no published study has combined observations from Ocean Weather Station M with an intercomparison of these four closures, a formal grid convergence assessment and a variance-based attribution of the spread between runs. A structured literature search is in progress and will be completed before the final report (Step 10).
 
 ## Study design
 
@@ -304,7 +306,7 @@ Raw data files are not stored in this repository. They are downloaded from their
 
 ## Use of AI assistance
 
-An AI assistant (Claude, Anthropic) was used for brainstorming during the development of the study and for drafting code scripts. I run, test, adapt and document all code and results in this repository myself, and each script records any changes I make to it.
+Claude (Anthropic) assisted with brainstorming the study design, drafting code, and the literature review. I ran all the simulations and checked the results myself, and I take full responsibility for the work.
 
 ## Data and software
 
@@ -330,6 +332,7 @@ An AI assistant (Claude, Anthropic) was used for brainstorming during the develo
 - Mellor, G. L. and Yamada, T. (1982). Development of a turbulence closure model for geophysical fluid problems. *Reviews of Geophysics and Space Physics*, 20, 851–875.
 - Nilsen, J. E. Ø. and Falck, E. (2006). Variations of mixed layer properties in the Norwegian Sea for the period 1948–1999. *Progress in Oceanography*, 70, 58–90. https://doi.org/10.1016/j.pocean.2006.03.014
 - Price, J. F. (1979). On the scaling of stress-driven entrainment experiments. *Journal of Fluid Mechanics*, 90, 509–529. https://doi.org/10.1017/S0022112079002366
+- Reffray, G., Bourdallé-Badie, R. and Calone, C. (2015). Modelling turbulent vertical mixing sensitivity using a 1-D version of NEMO. *Geoscientific Model Development*, 8, 69–86. https://doi.org/10.5194/gmd-8-69-2015
 - Renfrew, I. A., Barrell, C., Elvidge, A. D., Brooke, J. K., Duscha, C., King, J. C. et al. (2021). An evaluation of surface meteorology and fluxes over the Iceland and Greenland Seas in ERA5 reanalysis: the impact of sea ice distribution. *Quarterly Journal of the Royal Meteorological Society*, 147, 691–712. https://doi.org/10.1002/qj.3941
 - Umlauf, L. and Burchard, H. (2005). Second-order turbulence closure models for geophysical boundary layers. *Continental Shelf Research*, 25, 795–827.
 - Umlauf, L., Burchard, H. and Hutter, K. (2003). Extending the k–ω turbulence model towards oceanic applications. *Ocean Modelling*, 5, 195–218.
