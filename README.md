@@ -2,9 +2,9 @@
 
 An independent single-column modelling study of winter mixed-layer deepening at Ocean Weather Station M in the Norwegian Sea, using the General Ocean Turbulence Model (GOTM). The study compares four turbulence closures against observations, with verification, validation and error estimation. It applies established single-column modelling methods to a new combination of site, closures and experimental factors.
 
-This study was inspired by Reffray et al. (2015), who tested several turbulence closures on different vertical grids and time steps in a one-dimensional ocean model at Station Papa. Their work led me to ask how much these choices matter for winter mixing at Station M in the Norwegian Sea. Like their study, mine combines every closure with every vertical grid and tests the closures against the entrainment law of Kato and Phillips (1969). I added the KPP closure and varied the surface heat flux in the main experiment, with levels based on the ERA5 errors reported by Renfrew et al. (2021). The study also builds on the closure comparisons of Burchard and Bolding (2001) and Li et al. (2019), the grid-error procedure of Celik et al. (2008), and the variance approach of Yip et al. (2011).
+This study was inspired by Reffray et al. (2015), who tested several turbulence closures on different vertical grids and time steps in a one-dimensional ocean model at Station Papa. Their work led me to ask how much these choices matter for winter mixing at Station M in the Norwegian Sea. Like their study, mine combines every closure with every vertical grid and tests the closures against the entrainment law of Kato and Phillips (1969). I added the KPP closure and varied the surface heat flux in the main experiment, with levels based on the ERA5 errors reported by Renfrew et al. (2021). The study also builds on the closure comparisons of Burchard and Bolding (2001) and Li et al. (2019), the grid-error procedure of Celik et al. (2008), and the variance approach of Yip et al. (2011). I compiled and configured the model, ran all the simulations and personally checked the results against observations and reference cases.
 
-**Status:** complete (version 1.0). Steps 1 to 3 were completed on 20 November 2026, Steps 4 and 5 on 26 November 2026, Step 6 on 29 November 2026, Step 7 on 5 December 2026, Steps 8 and 9 on 24 December 2026, and Step 10 on 26 December 2026.
+**Status:** complete (version 1.0.3). Steps 1 to 3 were completed on 20 November 2026, Steps 4 and 5 on 26 November 2026, Step 6 on 29 November 2026, Step 7 on 5 December 2026, Steps 8 and 9 on 24 December 2026, and Step 10 on 26 December 2026.
 
 **Report:** [Winter mixed-layer deepening at Ocean Weather Station M](report/GOTM_Station_M_Report.pdf) (PDF, 8 pages)
 
@@ -370,7 +370,7 @@ Raw data files are not stored in this repository. They are downloaded from their
 
 ## Use of AI assistance
 
-I compiled and configured the model, ran all the simulations and personally checked the results against observations and reference cases. Claude (Anthropic) assisted with the literature review, brainstorming the study design, drafting code and the initial version of the report. I take full responsibility for the work. 
+Claude (Anthropic) was used to assist with brainstorming, literature review support, drafting documentation, and code generation. I verified all outputs, including citations, claims, and code, and take full responsibility for the integrity and accuracy of the work.
 
 ## Licence and citation
 
