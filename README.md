@@ -370,7 +370,7 @@ Raw data files are not stored in this repository. They are downloaded from their
 
 ## Use of AI assistance
 
-Claude (Anthropic) assisted with the literature review, brainstorming the study design, drafting code and the initial version of the report. I built the model, ran all the simulations and personally checked the results against observations and reference cases, and I take full responsibility for the work.
+I compiled and configured the model, ran all the simulations and personally checked the results against observations and reference cases. Claude (Anthropic) assisted with the literature review, brainstorming the study design, drafting code and the initial version of the report. I take full responsibility for the work. 
 
 ## Licence and citation
 
