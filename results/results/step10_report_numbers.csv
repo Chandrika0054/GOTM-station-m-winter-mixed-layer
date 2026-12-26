@@ -1,0 +1,94 @@
+section,what,value,unit,source
+1 observations,deepest single profile,345,m,station_m_observed_mld.csv
+1 observations,date of the deepest profile,2003-02-14,,station_m_observed_mld.csv
+1 observations,February to March profiles,25,profiles,station_m_observed_mld.csv
+1 observations,February to March median of the profiles,202,m,station_m_observed_mld.csv
+2 grid convergence,"February to March median, 4 m grid",262.2,m,step7_grid_metrics.csv
+2 grid convergence,"February to March median, extrapolated",262.0,m,step7_grid_metrics.csv
+2 grid convergence,"February to March median, grid convergence index",0.01,%,step7_grid_metrics.csv
+2 grid convergence,"deepest value, 4 m grid",285.3,m,step7_grid_metrics.csv
+2 grid convergence,"deepest value, extrapolated",284.8,m,step7_grid_metrics.csv
+2 grid convergence,"deepest value, grid convergence index",0.06,%,step7_grid_metrics.csv
+3 verification,Kato-Phillips depth at 24 h,30.9,m,step8_benchmark_metrics.csv
+3 verification,"k-epsilon, benchmark depth error",-1.2,%,step8_benchmark_metrics.csv
+3 verification,"KPP, benchmark depth error",-4.4,%,step8_benchmark_metrics.csv
+3 verification,"k-omega, benchmark depth error",-2.8,%,step8_benchmark_metrics.csv
+3 verification,"Mellor-Yamada 2.5, benchmark depth error",-1.2,%,step8_benchmark_metrics.csv
+3 verification,"k-epsilon, SST RMSE at Papa",0.68,deg C,step8_papa_metrics.csv
+3 verification,"KPP, SST RMSE at Papa",1.01,deg C,step8_papa_metrics.csv
+3 verification,"k-omega, SST RMSE at Papa",1.23,deg C,step8_papa_metrics.csv
+3 verification,"Mellor-Yamada 2.5, SST RMSE at Papa",1.64,deg C,step8_papa_metrics.csv
+4 model against observations,"k-epsilon, bias September to February",11.4,m,step8_station_m_metrics.csv
+4 model against observations,"k-epsilon, RMSE September to February",41.6,m,step8_station_m_metrics.csv
+4 model against observations,"KPP, bias September to February",17.2,m,step8_station_m_metrics.csv
+4 model against observations,"KPP, RMSE September to February",43.1,m,step8_station_m_metrics.csv
+4 model against observations,"k-omega, bias September to February",9.0,m,step8_station_m_metrics.csv
+4 model against observations,"k-omega, RMSE September to February",40.2,m,step8_station_m_metrics.csv
+4 model against observations,"Mellor-Yamada 2.5, bias September to February",16.9,m,step8_station_m_metrics.csv
+4 model against observations,"Mellor-Yamada 2.5, RMSE September to February",41.6,m,step8_station_m_metrics.csv
+4 model against observations,"k-epsilon, bias March to May",170,m,step8_station_m_metrics.csv
+4 model against observations,"k-epsilon, RMSE March to May",188,m,step8_station_m_metrics.csv
+5 the 36 runs,number of runs,36,runs,step9_matrix_metrics.csv
+5 the 36 runs,"February to March median, smallest",241.2,m,step9_matrix_metrics.csv
+5 the 36 runs,"February to March median, largest",301.3,m,step9_matrix_metrics.csv
+5 the 36 runs,"February to March median, span across closures",21.9,m,step9_matrix_metrics.csv
+5 the 36 runs,"February to March median, span across grids",9.5,m,step9_matrix_metrics.csv
+5 the 36 runs,"February to March median, span across forcing levels",31.4,m,step9_matrix_metrics.csv
+5 the 36 runs,"deepest value, smallest",262.5,m,step9_matrix_metrics.csv
+5 the 36 runs,"deepest value, largest",376.2,m,step9_matrix_metrics.csv
+5 the 36 runs,"deepest value, span across closures",41.8,m,step9_matrix_metrics.csv
+5 the 36 runs,"deepest value, span across grids",14.9,m,step9_matrix_metrics.csv
+5 the 36 runs,"deepest value, span across forcing levels",41.0,m,step9_matrix_metrics.csv
+5 the 36 runs,"k-epsilon, median 20 m minus 4 m grid (ERA5)",1.1,m,step9_matrix_metrics.csv
+5 the 36 runs,"KPP, median 20 m minus 4 m grid (ERA5)",32.0,m,step9_matrix_metrics.csv
+5 the 36 runs,"k-omega, median 20 m minus 4 m grid (ERA5)",4.3,m,step9_matrix_metrics.csv
+5 the 36 runs,"Mellor-Yamada 2.5, median 20 m minus 4 m grid (ERA5)",5.1,m,step9_matrix_metrics.csv
+5 the 36 runs,largest 20 m to 4 m difference without KPP,6.3,m,step9_matrix_metrics.csv
+5 the 36 runs,"KPP, largest 4 m to 2 m difference",1.78,%,step9_kpp_2m_metrics.csv
+6 shares of the spread,"February to March median, closure",25.2,%,step10_variance_shares.csv
+6 shares of the spread,"February to March median, grid",5.7,%,step10_variance_shares.csv
+6 shares of the spread,"February to March median, forcing",60.9,%,step10_variance_shares.csv
+6 shares of the spread,"February to March median, closure x grid",6.8,%,step10_variance_shares.csv
+6 shares of the spread,"February to March median, other interactions",1.4,%,step10_variance_shares.csv
+6 shares of the spread,"deepest value, closure",39.1,%,step10_variance_shares.csv
+6 shares of the spread,"deepest value, grid",5.7,%,step10_variance_shares.csv
+6 shares of the spread,"deepest value, forcing",41.0,%,step10_variance_shares.csv
+6 shares of the spread,"deepest value, closure x grid",13.9,%,step10_variance_shares.csv
+6 shares of the spread,"deepest value, other interactions",0.3,%,step10_variance_shares.csv
+6 shares of the spread,"days to pass 100 m, closure",57.2,%,step10_variance_shares.csv
+6 shares of the spread,"days to pass 100 m, grid",1.3,%,step10_variance_shares.csv
+6 shares of the spread,"days to pass 100 m, forcing",27.9,%,step10_variance_shares.csv
+6 shares of the spread,"days to pass 100 m, closure x grid",8.5,%,step10_variance_shares.csv
+6 shares of the spread,"days to pass 100 m, other interactions",5.1,%,step10_variance_shares.csv
+6 shares of the spread,"days to pass 200 m, closure",20.8,%,step10_variance_shares.csv
+6 shares of the spread,"days to pass 200 m, grid",6.6,%,step10_variance_shares.csv
+6 shares of the spread,"days to pass 200 m, forcing",50.9,%,step10_variance_shares.csv
+6 shares of the spread,"days to pass 200 m, closure x grid",19.9,%,step10_variance_shares.csv
+6 shares of the spread,"days to pass 200 m, other interactions",1.8,%,step10_variance_shares.csv
+6 shares of the spread,"densest water, closure",13.8,%,step10_variance_shares.csv
+6 shares of the spread,"densest water, grid",0.3,%,step10_variance_shares.csv
+6 shares of the spread,"densest water, forcing",83.8,%,step10_variance_shares.csv
+6 shares of the spread,"densest water, closure x grid",1.4,%,step10_variance_shares.csv
+6 shares of the spread,"densest water, other interactions",0.6,%,step10_variance_shares.csv
+7 robustness,"February to March median, ranking",forcing > closure > grid,,step10_robustness.csv
+7 robustness,"February to March median, tests that change the ranking",T4,,step10_robustness.csv
+7 robustness,"February to March median, T4 share of closure",55.5,%,step10_robustness.csv
+7 robustness,"February to March median, T4 share of grid",13.2,%,step10_robustness.csv
+7 robustness,"February to March median, T4 share of forcing",13.5,%,step10_robustness.csv
+7 robustness,"deepest value, ranking",forcing > closure > grid,,step10_robustness.csv
+7 robustness,"deepest value, tests that change the ranking",T4,,step10_robustness.csv
+7 robustness,"deepest value, T4 share of closure",63.2,%,step10_robustness.csv
+7 robustness,"deepest value, T4 share of grid",8.6,%,step10_robustness.csv
+7 robustness,"deepest value, T4 share of forcing",7.2,%,step10_robustness.csv
+7 robustness,"February to March median, equal shares at forcing of +/-",9.9,W m-2,step9_matrix_metrics.csv
+7 robustness,"deepest value, equal shares at forcing of +/-",14.7,W m-2,step9_matrix_metrics.csv
+8 literature search,records found,616,papers,step10_search_counts.csv
+8 literature search,copies removed,12,papers,step10_search_counts.csv
+8 literature search,removed by the word filter,325,papers,step10_search_counts.csv
+8 literature search,titles read,279,papers,step10_search_counts.csv
+8 literature search,abstract stage,241,papers,step10_search_counts.csv
+8 literature search,full-text stage,111,papers,step10_search_counts.csv
+8 literature search,excluded at the full-text stage,20,papers,step10_search_counts.csv
+8 literature search,"counted, not read in full",78,papers,step10_search_counts.csv
+8 literature search,closest studies from the search,13,papers,step10_search_counts.csv
+8 literature search,found through another paper,1,papers,step10_search_counts.csv
