@@ -1,0 +1,6 @@
+metric,closure,grid,forcing,closure x grid,closure x forcing,grid x forcing,closure x grid x forcing
+febmar_median_m,25.1827,5.6781,60.9218,6.8149,0.4809,0.1489,0.7728
+deepest_m,39.1003,5.6772,41.0095,13.8842,0.1582,0.0416,0.1292
+past_100m_days,57.2423,1.282,27.8516,8.505,4.1397,0.1294,0.85
+past_200m_days,20.7752,6.6451,50.8822,19.9268,0.696,0.2412,0.8335
+densest_kg_m3,13.8072,0.3372,83.7875,1.4462,0.182,0.0459,0.394

@@ -1,0 +1,54 @@
+number,title,decision,reason,basis
+7,Variations of mixed layer properties in the Norwegian Sea for the period 1948–1999,unclear,full text decides,title
+68,Carbon time series in the Norwegian sea,unclear,full text decides,abstract
+69,Air-sea flux of CO2 — Can we short cut the annual cycle? A Greenland-Iceland-Norwegian sea case study,unclear,full text decides,title
+94,Water mass transformation in the Iceland Sea,unclear,"kept by the author, full text decides",abstract
+98,The formation of Greenland Sea Deep Water: double diffusion or deep convection?,unclear,full text decides,title
+138,南大洋の上層における季節変動と力学,unclear,full text decides,title
+158,Decreasing intensity of open-ocean convection in the Greenland and Iceland seas,include,R mixed layer model for the Greenland and Iceland Seas,abstract
+166,Impact of sediment-induced stratification and turbulence closures on sediment transport and morphological modelling,unclear,"kept by the author, full text decides",title
+178,Influence of model geometrical fitting and turbulence parameterization on phytoplankton simulation in the Gulf of Maine,unclear,full text decides,title
+203,Nonhydrostatic simulation of internal lee wave-induced turbulence mixing: A comparative study of second-moment closure mixing schemes for an idealized marginal sea sill topography,unclear,"kept by the author, full text decides",title
+367,The role of local atmospheric forcing on the modulation of the ocean mixed layer depth in reanalyses and a coupled single column ocean model,unclear,"kept by the author, full text decides",abstract
+449,A dynamically adaptive Langmuir turbulence parameterization scheme for variable wind wave conditions: Model application,unclear,full text decides,title
+450,Parameterization of Langmuir circulation under geostrophic effects using the data-driven approach,unclear,full text decides,title
+452,Evaluation of Nonbreaking Wave-Induced Mixing Parameterization Schemes Based on a One-Dimensional Ocean Model,include,K wave mixing schemes in a 1-D model,title
+456,An evaluation of vertical mixing parameterization of ocean boundary layer turbulence for cohesive sediments,unclear,full text decides,title
+458,Parameterization of ocean surface wave-induced mixing using Large Eddy Simulations (LES) II,include,"K new wave mixing scheme in GOTM, Station Papa",abstract
+517,The effect of tides on eddy viscosity via K-profile parameterization in the South China Sea near Luzon Strait,unclear,full text decides,title
+531,Turbulent mixing of a passive scalar in the ocean mixed layer,unclear,"kept by the author, full text decides",abstract
+568,The structure of the subpolar inversion-capped ABL,exclude,E1 atmosphere,title
+569,Upper layer cooling and freshening in the Norwegian Sea in relation to atmospheric forcing,unclear,full text decides,title
+570,A study on the inflow of Atlantic Water to the GIN Sea using GEOSAT altimeter data,unclear,"kept by the author, full text decides",title
+573,Aspects of the Atlantic flow through the Norwegian Sea,unclear,full text decides,title
+574,A Study on the Inflow of Atlantic Water to the GIN Sea using GEOSAT,exclude,E3 same study as 570,title
+575,Atlantic water transformation along its poleward pathway across the Nordic Seas,unclear,full text decides,title
+576,Modelling the pelagic nitrogen cycle and vertical particle flux in the Norwegian Sea,exclude,"E1 biology, mixed layer prescribed",abstract
+578,The air-sea transformation and residual overturning circulation within the Nordic Seas,unclear,full text decides,title
+579,"Modeling of the Greenland, Iceland, and Norwegian Seas with a coupled sea ice-mixed layer-isopycnal ocean model",unclear,"kept by the author, full text decides",title
+580,The Arctic Ocean-Nordic Seas thermohaline system,unclear,full text decides,title
+581,Models in MONCOZE,unclear,full text decides,title
+582,DYNAMICAL ASPECTS OF THE NORWEGIAN COASTAL CURRENT; A NUMERICAL STUDY USING A HYBRID APPROACH,unclear,"kept by the author, full text decides",title
+583,Formation and pathways of dense water in the Nordic Seas,unclear,"kept by the author, full text decides",title
+584,A numerical model for interdecadal variability of sea ice cover in the Greenland-Iceland-Norwegian Sea,unclear,full text decides,title
+585,Air-Sea Interaction in Biophysical Modeling,unclear,full text decides,title
+586,The dynamics of the North Atlantic carbon cycle and its relation to the temperature of the winter mixed layer,unclear,full text decides,title
+587,Seasonal mixed-layer dynamics in an eddy-resolving ocean circulation model,unclear,"kept by the author, full text decides",title
+588,Intermittent intense turbulent mixing under ice in the Laptev Sea continental shelf,unclear,full text decides,title
+589,Influence of the vertical mixing parameterization on the modeling results of the Arctic Ocean hydrology,unclear,"kept by the author, full text decides",title
+590,Comparative analysis of four second-moment turbulence closure models for the oceanic mixed layer,include,K four closures compared,title
+591,Turbulence structure in the upper ocean: a comparative study of observations and modeling,include,"K k-epsilon with wave effects, 1-D model",abstract
+592,Modelling the diurnal-variation of sea surface temperature using a one-dimensional ocean turbulence model,unclear,full text decides,title
+593,"Observation, parameterization and simulation of turbulent mixing in the Gulf of Finland, the Baltic Sea",exclude,E3 earlier version of 201,title
+594,Simulation of the Arctic-North Atlantic ocean circulation with a two-equation k-omega turbulence parameterization,unclear,"kept by the author, full text decides",title
+595,Numerical mixing suppresses submesoscale baroclinic instabilities over sloping bathymetry,unclear,"kept by the author, full text decides",title
+599,Stratification and mixing regimes in biological thin layers over the Mid-Atlantic Bight,exclude,E1 biology,title
+602,Ocean mixing in a shelf sea driven by energetic internal waves,unclear,"kept by the author, full text decides",title
+605,A Characterization of the Vertical Structure and Mixing of the Eastern Mediterranean Sea,unclear,full text decides,title
+609,Distribution characteristics of microplastics in the surface mixed layer of the western Indian Ocean,exclude,E1 microplastics,title
+610,The KPP boundary layer scheme for the ocean: Revisiting its formulation and benchmarking one-dimensional simulations relative to LES,include,KN KPP versions in 1-D tests,title
+611,Ocean Mixed Layer and its Interaction with Sea Surface Temperature: An Observational and Model Simulation Study,unclear,full text decides,title
+612,An improved single-column model representation of ocean mixing associated with summertime leads: Results from a SHEBA case study,unclear,"kept by the author, full text decides",abstract
+613,The KPP boundary layer scheme: revisiting its formulation and benchmarking one-dimensional ocean simulations relative to LES,exclude,E3 same study as 610,title
+614,Community ocean vertical mixing (CVMix) parameterizations,exclude,E2 software description,title
+616,ICTP Ocean Modelling Summer School Lab CVMix Vertical Mixing Library,exclude,E2 teaching material,title

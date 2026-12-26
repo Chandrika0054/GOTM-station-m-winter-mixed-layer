@@ -1,0 +1,79 @@
+number,title,decision
+106,Time Step Sensitivity and Accelerated Spinup of an Ocean GCM with a Complex Mixing Scheme,include
+108,Modelling the Effect of Ocean Waves on the Atmospheric and Ocean Boundary Layers,unclear
+157,Air-Sea Interactions during Cold Air Outbreaks in a coupled Mixed Layer Model,unclear
+164,A Physically Based Modification of the KPP Turbulence Closure Scheme for the Upper Ocean that Accounts for the Effects of Langmuir Turbulence,include
+167,The K‐Profile Parameterization Augmented by Deep Neural Networks (KPP_DNN) in the General Ocean Turbulence Model (GOTM),include
+169,An Improved Single Point Closure Model Based On Dissipation Anisotropy For Geophysical Turbulent Flows,unclear
+173,Validation and intercomparison of two vertical-mixing schemes in the Mediterranean Sea,include
+179,Observing and Modeling the variability of DWLs during the summer Monsoon in the Northern Indian Ocean,unclear
+187,Langmuir Turbulence Parameterization in Tropical Cyclone Conditions,unclear
+188,Surface Wave Impacts on Air-Sea Momentum Flux and Upper Ocean Turbulence Under Tropical Cyclones,include
+189,The Scale of Submesoscale Baroclinic Instability Globally,unclear
+190,A New Hybrid Mass‐Flux/High‐Order Turbulence Closure for Ocean Vertical Mixing,unclear
+191,Langmuir Mixing Schemes Based on a Modified K‐Profile Parameterization,include
+194,Balancing Convective and Langmuir Turbulence: An Enhanced Mixing Scheme for Ocean Models,unclear
+195,A New Look at Richardson Number Mixing Schemes for Equatorial Ocean Modeling,unclear
+197,The Response of Large Diurnal Warm Layers to Short-Term Variability in Solar and Wind Forcing: Observations and Physical Modeling,unclear
+201,"A Comparison of Parameterized, Simulated and Measured Turbulent Mixing in the Gulf of Finland, the Baltic Sea",unclear
+204,Climate Process Team: Improvement of Ocean Component of NOAA Climate Forecast System Relevant to Madden‐Julian Oscillation Simulations,include
+207,Using a 1‐D model to reproduce the diurnal variability of SST,unclear
+211,Forced vs. Intrinsic Wintertime Submonthly Variability of Sea Surface Temperature in the Midlatitude Western North Pacific,unclear
+212,Comparison of the simulated upper-ocean vertical structure using 1-dimensional mixed-layer models,include
+213,A Non-Linear Eddy Viscosity Model For Turbulent Natural Convection In Geophysical Flows,include
+228,Discontinuous Galerkin discretization for two-equation turbulence closure model,unclear
+230,Small-scale turbulence dynamics under sea surface gravity waves,unclear
+231,Surface wind mixing in the Regional Ocean Modeling System (ROMS),unclear
+232,Sensitivity of a coupled physical–biological model to turbulence: high-frequency simulations in a northern Adriatic station,include
+235,SURFACE WAVE EFFECTS ON THE UPPER OCEAN RESPONSES TO FAST-MOVING STORMS,include
+254,NORi: An ML‐Augmented Ocean Boundary Layer Parameterization,unclear
+364,"Formulation and Calibration of CATKE, a One‐Equation Parameterization for Microscale Ocean Mixing",include
+373,A Direct Assessment of Langmuir Turbulence Parameterizations in Idealized Coastal Merging Boundary Layers,include
+374,Energetically Consistent Eddy‐Diffusivity Mass‐Flux Convective Schemes: 2. Implementation and Evaluation in an Oceanic Context,include
+376,A simplified energetics based planetary boundary layer (ePBL) approach for ocean climate simulations.,unclear
+388,A multilevel ocean mixed layer model resolving the diurnal cycle: Development and validation,unclear
+454,Improving Equatorial Upper Ocean Vertical Mixing in the NOAA/GFDL OM4 Model,include
+459,On an Improved Second‐Moment Closure Model for Langmuir Turbulence Conditions and Its Application,include
+460,Multi‐Scale Temporal Variability of Turbulent Mixing During a Monsoon Intra‐Seasonal Oscillation in the Bay of Bengal: An LES Study,include
+467,An Energy-Based Mixing Scheme for Coupling Non-Equilibrium Shear and Langmuir Turbulence in Tropical Cyclones,include
+468,Mélange vertical dans l’océan : du développement d’une paramétrisation incluant du mélange non-local à l’élaboration d’un cadre d’évaluation de la dynamique de couche de mélange,unclear
+472,"Revisiting Near-Inertial Wind Work: Slab Models, Relative Stress, and Mixed Layer Deepening",include
+478,Comparison of Turbulence Parameterization Methods in an Upper Ocean Layer Model,unclear
+480,The Diurnal Cycle of Entrainment and Detrainment in LES of the Southern Ocean Driven by Observed Surface Fluxes and Waves,unclear
+499,Assessment of the sea surface temperature diurnal cycle in CNRM-CM6-1 based on its 1D coupled configuration,unclear
+512,Development and evaluation of vertical turbulent mixing schemes for the ocean boundary layer in climate models,include
+513,Comparing Ocean Surface Boundary Vertical Mixing Schemes Including Langmuir Turbulence,include
+515,"Global Impacts of Subseasonal (<60 Day) Wind Variability on Ocean Surface Stress, Buoyancy Flux, and Mixed Layer Depth",unclear
+522,"Modeling Oceanic and Atmospheric Convection : Energy, Uncertainties and Rotation",unclear
+528,A Parameterization with a Constrained Potential Energy Conversion Rate of Vertical Mixing Due to Langmuir Turbulence,unclear
+530,Capturing missing physics in climate model parameterizations using neural differential equations,unclear
+534,Uncertainty Quantification of Ocean Parameterizations: Application to the K‐Profile‐Parameterization for Penetrative Convection,unclear
+554,Using NIW Observations to Assess Mixed Layer Parameterizations: A Case Study in the Tropical Atlantic,unclear
+561,Derivation and Implementation of a Non‐Local Term to Improve the Oceanic Convection Representation Within the k–ɛ Parameterization,unclear
+138,南大洋の上層における季節変動と力学,unclear
+166,Impact of sediment-induced stratification and turbulence closures on sediment transport and morphological modelling,unclear
+178,Influence of model geometrical fitting and turbulence parameterization on phytoplankton simulation in the Gulf of Maine,unclear
+203,Nonhydrostatic simulation of internal lee wave-induced turbulence mixing: A comparative study of second-moment closure mixing schemes for an idealized marginal sea sill topography,unclear
+367,The role of local atmospheric forcing on the modulation of the ocean mixed layer depth in reanalyses and a coupled single column ocean model,unclear
+449,A dynamically adaptive Langmuir turbulence parameterization scheme for variable wind wave conditions: Model application,unclear
+450,Parameterization of Langmuir circulation under geostrophic effects using the data-driven approach,unclear
+452,Evaluation of Nonbreaking Wave-Induced Mixing Parameterization Schemes Based on a One-Dimensional Ocean Model,include
+456,An evaluation of vertical mixing parameterization of ocean boundary layer turbulence for cohesive sediments,unclear
+458,Parameterization of ocean surface wave-induced mixing using Large Eddy Simulations (LES) II,include
+517,The effect of tides on eddy viscosity via K-profile parameterization in the South China Sea near Luzon Strait,unclear
+531,Turbulent mixing of a passive scalar in the ocean mixed layer,unclear
+585,Air-Sea Interaction in Biophysical Modeling,unclear
+586,The dynamics of the North Atlantic carbon cycle and its relation to the temperature of the winter mixed layer,unclear
+587,Seasonal mixed-layer dynamics in an eddy-resolving ocean circulation model,unclear
+588,Intermittent intense turbulent mixing under ice in the Laptev Sea continental shelf,unclear
+589,Influence of the vertical mixing parameterization on the modeling results of the Arctic Ocean hydrology,unclear
+590,Comparative analysis of four second-moment turbulence closure models for the oceanic mixed layer,include
+591,Turbulence structure in the upper ocean: a comparative study of observations and modeling,include
+592,Modelling the diurnal-variation of sea surface temperature using a one-dimensional ocean turbulence model,unclear
+594,Simulation of the Arctic-North Atlantic ocean circulation with a two-equation k-omega turbulence parameterization,unclear
+595,Numerical mixing suppresses submesoscale baroclinic instabilities over sloping bathymetry,unclear
+602,Ocean mixing in a shelf sea driven by energetic internal waves,unclear
+605,A Characterization of the Vertical Structure and Mixing of the Eastern Mediterranean Sea,unclear
+610,The KPP boundary layer scheme for the ocean: Revisiting its formulation and benchmarking one-dimensional simulations relative to LES,include
+611,Ocean Mixed Layer and its Interaction with Sea Surface Temperature: An Observational and Model Simulation Study,unclear
+612,An improved single-column model representation of ocean mixing associated with summertime leads: Results from a SHEBA case study,unclear
