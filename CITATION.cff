@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this study, its code or its results, please cite it as below."
+type: software
+title: "Winter mixed-layer deepening at Ocean Weather Station M: a single-column GOTM study"
+authors:
+  - family-names: Shanmugam
+    given-names: "Baby Chandrika"
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/Chandrika0054/GOTM-station-m-winter-mixed-layer"
+abstract: >-
+  An independent single-column modelling study of winter mixed-layer deepening at
+  Ocean Weather Station M in the Norwegian Sea with the General Ocean Turbulence
+  Model (GOTM). Four turbulence closures are compared with observations from winter
+  2002/03, and the spread between 36 runs is divided between the closure, the
+  vertical grid and the surface heat flux.
+keywords:
+  - physical oceanography
+  - ocean mixing
+  - mixed layer
+  - turbulence closure
+  - GOTM
+  - Norwegian Sea
