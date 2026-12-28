@@ -5,7 +5,9 @@ title: "Winter mixed-layer deepening at Ocean Weather Station M: a single-column
 authors:
   - family-names: Shanmugam
     given-names: "Baby Chandrika"
-version: "1.0.3"
+    affiliation: "Independent researcher"
+version: "1.0.4"
+date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/Chandrika0054/GOTM-station-m-winter-mixed-layer"
 abstract: >-
