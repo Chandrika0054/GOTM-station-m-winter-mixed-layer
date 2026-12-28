@@ -1,5 +1,7 @@
 # Winter mixed-layer deepening at Ocean Weather Station M
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25701351.svg)](https://doi.org/10.5281/zenodo.25701351)
+
 An independent single-column modelling study of winter mixed-layer deepening at Ocean Weather Station M in the Norwegian Sea, using the General Ocean Turbulence Model (GOTM). The study compares four turbulence closures against observations, with verification, validation and error estimation. It applies established single-column modelling methods to a new combination of site, closures and experimental factors.
 
 **Methodology and sources:** This study was inspired by Reffray et al. (2015), who tested several turbulence closures on different vertical grids and time steps in a one-dimensional ocean model at Station Papa. Their work motivated the central question of this study: how strongly these choices affect winter mixing at Station M in the Norwegian Sea. Following their approach, this study combines every closure with every vertical grid and tests the closures against the entrainment law of Kato and Phillips (1969). I added the KPP closure and varied the surface heat flux in the main experiment, with levels based on the ERA5 errors reported by Renfrew et al. (2021). The study also builds on the closure comparisons of Burchard and Bolding (2001) and Li et al. (2019), the grid-error procedure of Celik et al. (2008), and the variance approach of Yip et al. (2011). 
@@ -70,7 +72,7 @@ The methodology combines established practice in single-column ocean modelling w
 
 ## Plan and progress
 
-Study design and background preparation from August 2026; modelling and analysis from November 2026.
+Study design and background preparation from July 2026; modelling and analysis from November 2026.
 
 1. Set up this repository (done, 20 November 2026)
 2. Build GOTM v6.0.8 with CVMix (done, 20 November 2026)
@@ -377,7 +379,7 @@ Claude (Anthropic) was used to assist with brainstorming, literature review supp
 
 This repository is open source under the [MIT licence](LICENSE), which covers my scripts, documents, figures and report. The licence does not cover material from other providers: the Station M observations and the ERA5 data keep the terms given below, and `config/gotm.yaml` is adapted from the `ows_papa` test case of the GOTM project.
 
-To cite this study, please use the details in [`CITATION.cff`](CITATION.cff), or the button "Cite this repository" on GitHub.
+To cite this study, please use the details in [`CITATION.cff`](CITATION.cff), or the button "Cite this repository" on GitHub. The study is archived on Zenodo: https://doi.org/10.5281/zenodo.25701351
 
 ## Data and software
 
